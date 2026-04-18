@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Retro Duel - 2 Player Fight</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Bungee&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="arena-shell">
+    <header class="title-wrap reveal">
+      <h1>RETRO DUEL</h1>
+      <p>Fight the computer or challenge a friend!</p>
+    </header>
+
+    <section class="hud reveal delay-1">
+      <div class="fighter-hud">
+        <span id="p1-label">P1</span>
+        <div class="health-track"><div id="p1-health" class="health-fill p1"></div></div>
+      </div>
+      <div class="center-hud">
+        <div id="round-text">Round 1</div>
+        <div id="timer">60</div>
+        <div id="score">P1 0 - 0 P2</div>
+      </div>
+      <div class="fighter-hud right">
+        <span id="p2-label">P2</span>
+        <div class="health-track"><div id="p2-health" class="health-fill p2"></div></div>
+      </div>
+    </section>
+
+    <section class="canvas-frame reveal delay-2">
+      <canvas id="game-canvas" width="1080" height="560"></canvas>
+      <div id="overlay" class="overlay">
+        <div id="mode-select" class="mode-select">
+          <h2>SELECT MODE</h2>
+          <button id="btn-vs-ai" class="mode-btn">VS COMPUTER <span style="font-size: 0.6em;">(Press 1)</span></button>
+          <button id="btn-vs-player" class="mode-btn">2 PLAYER <span style="font-size: 0.6em;">(Press 2)</span></button>
+        </div>
+        <div id="round-announce" class="hidden">
+          <h2 id="overlay-title">PRESS ENTER</h2>
+          <p id="overlay-subtitle">to start the fight</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="controls reveal delay-3">
+      <article>
+        <h3>Player 1</h3>
+        <p>Move: <kbd>A</kbd>/<kbd>D</kbd> Jump: <kbd>W</kbd></p>
+        <p>Punch: <kbd>F</kbd> Kick: <kbd>G</kbd> Block: <kbd>S</kbd></p>
+      </article>
+      <article>
+        <h3>Player 2</h3>
+        <p>Move: <kbd>←</kbd>/<kbd>→</kbd> Jump: <kbd>↑</kbd></p>
+        <p>Punch: <kbd>K</kbd> Kick: <kbd>L</kbd> Block: <kbd>↓</kbd></p>
+      </article>
+      <article>
+        <h3>Round Rules</h3>
+        <p>First to 2 rounds wins.</p>
+        <p><kbd>R</kbd> starts next round/match.</p>
+      </article>
+    </section>
+
+    <section class="mobile-pad reveal delay-3" aria-label="Touch controls">
+      <div class="pad-column">
+        <h4>P1 Touch</h4>
+        <div class="pad-grid">
+          <button data-key="a">Left</button>
+          <button data-key="d">Right</button>
+          <button data-key="w" data-tap="true">Jump</button>
+          <button data-key="s">Block</button>
+          <button data-key="f" data-tap="true">Punch</button>
+          <button data-key="g" data-tap="true">Kick</button>
+        </div>
+      </div>
+      <div class="pad-column">
+        <h4>P2 Touch</h4>
+        <div class="pad-grid">
+          <button data-key="arrowleft">Left</button>
+          <button data-key="arrowright">Right</button>
+          <button data-key="arrowup" data-tap="true">Jump</button>
+          <button data-key="arrowdown">Block</button>
+          <button data-key="k" data-tap="true">Punch</button>
+          <button data-key="l" data-tap="true">Kick</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="game.js"></script>
+</body>
+</html>
